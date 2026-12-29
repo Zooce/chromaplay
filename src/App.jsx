@@ -30,6 +30,11 @@ const App = () => {
     setColors([...untrack(colors), createColor("#000000")]);
   };
 
+  const deselectAll = (event) => {
+    if (event.target !== event.currentTarget) return;
+    colors().forEach(c => c.setSelected(false));
+  };
+
   const deleteSelected = () => setColors(colors().filter(c => !c.selected()));
   const swapSelected = () => {
     const newColors = untrack(colors);
@@ -107,7 +112,7 @@ const App = () => {
 
   // NOTE: since I'm hosting this on Github Pages (@ https://zooce.github.io/chromaplay) the images must have the `/chromaplay/` prefix
   return (
-    <div class={styles.App}>
+    <div class={styles.App} onClick={deselectAll}>
       <div class={styles.GlobalControls} style={{ "background-color": globalBackgroundColor() }}>
         <button onClick={() => setColorMode(colorMode() === RGB ? HSL : RGB)} aria-label="color mode">
           <img src="/chromaplay/icons/palette_FILL0_wght400_GRAD0_opsz48.svg" alt="color mode" />
@@ -136,7 +141,7 @@ const App = () => {
           <img src="/chromaplay/icons/download_FILL0_wght400_GRAD0_opsz48.svg" alt="download" />
         </button>
       </div>
-      <div class={styles.Colors}>
+      <div class={styles.Colors} onClick={deselectAll}>
         <For each={colors()}>{(color, i) =>
           <ColorControls id={`color_${color.id}`} index={i()} selected={color.selected()} setSelected={color.setSelected} value={color.value()} setValue={color.setValue} />
         }</For>
