@@ -1,6 +1,8 @@
 name: CI
 on:
   push: # only deploy if the push actually makes changes to the app
+    branches:
+      - main
     paths-ignore:
       - 'docs/**'
       - 'README.md'
