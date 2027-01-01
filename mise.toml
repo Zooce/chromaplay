@@ -20,3 +20,8 @@ run = "bun run build"
 description = "Preview the production build"
 depends = ["build"]
 run = "bun run serve"
+
+[tasks.verify-grok-credit]
+description = "Assert the Grok footer credit is in the production build"
+depends = ["build"]
+run = "node scripts/verify-grok-credit.mjs"

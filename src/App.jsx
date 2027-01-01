@@ -7,6 +7,7 @@ import {
   setGlobalBackgroundColor, showControls, setShowControls
 } from "./global";
 import { v4 as uuid } from "uuid";
+import { GROK_CREDIT_TEXT } from "./grokCredit";
 
 const App = () => {
   const createColor = (v) => {
@@ -153,6 +154,7 @@ const App = () => {
           </div>
         </Portal>
       </Show>
+      <footer class={styles.Footer}>{GROK_CREDIT_TEXT}</footer>
     </div>
   );
 };

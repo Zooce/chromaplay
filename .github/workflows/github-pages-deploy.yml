@@ -29,6 +29,9 @@ jobs:
       - name: build
         run: mise run build
 
+      - name: verify Grok credit
+        run: node scripts/verify-grok-credit.mjs
+
       - name: deploy
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
