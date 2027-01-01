@@ -1,0 +1,1 @@
+export const GROK_CREDIT_TEXT = "Created with Grok";

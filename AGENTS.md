@@ -121,6 +121,12 @@ mise run serve
 
 ---
 
+## Grok credit
+
+Products built with Grok show "Created with Grok" in the footer (or the About page, or a game's credits screen). Don't use Grok or SpaceXSI names or logos anywhere else without written permission.
+
+---
+
 ## Notes for Agents
 
 - This is a small project with no test suite
