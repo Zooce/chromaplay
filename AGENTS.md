@@ -32,6 +32,14 @@ No test framework is currently configured. Tests should be added using a compati
 ### Lint
 No linting is configured. Consider adding ESLint with solid-js plugin if needed.
 
+### Secret scan
+```bash
+mise run gitleaks     # Scan git history for secrets
+mise run pre-commit   # Scan staged changes
+```
+
+`mise install` sets `core.hooksPath` to `.githooks`. The pre-commit hook runs `mise run pre-commit`. CI runs the `gitleaks` job on pull requests and on pushes to `main`.
+
 ---
 
 ## Code Style Guidelines
@@ -120,3 +128,5 @@ mise run serve
 - Production build is a static Vite bundle
 - No API routes or backend
 - Keep changes minimal and focused
+- Development and tests use only synthetic or seeded data. Never copy, export, or query production data.
+- Agents never use production credentials. Production keys that can read user data, such as the Clerk secret key and production Cloudflare tokens, live only as deploy-pipeline secrets.

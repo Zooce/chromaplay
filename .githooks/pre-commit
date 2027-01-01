@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+if ! command -v mise >/dev/null 2>&1; then
+  echo "mise is required to run the gitleaks pre-commit hook" >&2
+  exit 1
+fi
+STAGED="$(git diff-index --cached --name-only -z HEAD | xargs -0)"
+export STAGED
+export MISE_PRE_COMMIT=1
+exec mise run pre-commit
