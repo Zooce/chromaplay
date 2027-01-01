@@ -1,6 +1,10 @@
 [tools]
 bun = "1.4.5"
+gitleaks = "8.30.1"
 node = "26.13.1"
+
+[hooks]
+postinstall = { task = "hooks" }
 
 [tasks.install]
 description = "Install dependencies from the lockfile"
@@ -25,3 +29,19 @@ run = "bun run serve"
 description = "Assert the Grok footer credit is in the production build"
 depends = ["build"]
 run = "node scripts/verify-grok-credit.mjs"
+
+[tasks.hooks]
+description = "Point git at the committed gitleaks pre-commit hook"
+run = """
+set -eu
+git rev-parse --git-dir >/dev/null
+git config --local core.hooksPath .githooks
+"""
+
+[tasks.pre-commit]
+description = "Scan staged changes for secrets"
+run = "gitleaks git --pre-commit --staged --redact --verbose --no-banner"
+
+[tasks.gitleaks]
+description = "Scan git history for secrets"
+run = "gitleaks git --redact --verbose --no-banner --log-opts=HEAD"
